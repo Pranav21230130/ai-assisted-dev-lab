@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#111613">
+  <title>Classroom.fm — Survey explorer</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="#" aria-label="Classroom.fm home">
+        <span class="brand-mark"><span></span><span></span><span></span></span>
+        <span>classroom<span class="brand-dot">.</span>fm</span>
+      </a>
+
+      <div class="workspace-label">YOUR WORKSPACE</div>
+      <button class="workspace-switch" type="button">
+        <span class="workspace-avatar">CS</span>
+        <span class="workspace-copy"><strong>Class 2026</strong><small>Survey workspace</small></span>
+        <span class="chevron">⌄</span>
+      </button>
+
+      <div class="nav-label">EXPLORE</div>
+      <nav class="main-nav" aria-label="Main navigation">
+        <button class="nav-item active" data-view="overview" data-label="Overview"><span class="nav-icon">◫</span>Overview<span class="nav-badge">01</span></button>
+        <button class="nav-item" data-view="classroom" data-label="Class signals"><span class="nav-icon">◉</span>Class signals</button>
+        <button class="nav-item" data-view="listening" data-label="Listening room"><span class="nav-icon">♫</span>Listening room</button>
+        <button class="nav-item" data-view="responses" data-label="All responses"><span class="nav-icon">▤</span>All responses</button>
+      </nav>
+
+      <div class="sidebar-bottom">
+        <div class="source-card">
+          <div class="source-icon">↗</div>
+          <div><strong>One class, many stories.</strong><p>Explore the little things that make this cohort.</p></div>
+          <span class="source-spark">✳</span>
+        </div>
+        <button class="sidebar-link" id="themeToggle" type="button"><span>◐</span>Switch appearance <kbd>⌘ K</kbd></button>
+        <div class="profile">
+          <div class="profile-avatar">✳</div>
+          <span><strong>Class survey</strong><small>Local workspace</small></span>
+          <button class="more-button" aria-label="More options" type="button">···</button>
+        </div>
+      </div>
+    </aside>
+
+    <main class="main-area">
+      <header class="topbar">
+        <button class="mobile-menu" id="mobileMenu" aria-label="Open menu" type="button">☰</button>
+        <div class="breadcrumbs"><span>Class 2026</span><span class="crumb-slash">/</span><strong id="breadcrumbCurrent">Overview</strong></div>
+        <div class="topbar-actions">
+          <span class="live-status"><i></i><span id="dataStatus">Connecting to survey</span></span>
+          <button class="icon-button" id="importButton" type="button" aria-label="Import survey CSV" title="Import survey CSV">↑</button>
+          <button class="avatar-button" type="button" aria-label="Class survey profile">CS</button>
+        </div>
+      </header>
+
+      <div class="page-content">
+        <section class="view active-view" id="view-overview">
+          <div class="hero-row">
+            <div>
+              <div class="eyebrow"><span class="eyebrow-line"></span>THE CLASS OF 2026 <span class="eyebrow-dot">·</span> FIELD NOTES</div>
+              <h1>A little look<br>at <em>all of us.</em></h1>
+              <p class="hero-copy">A snapshot of the habits, hot takes, and<br class="desktop-break"> late-night playlists in our classroom.</p>
+            </div>
+            <div class="hero-art" aria-hidden="true">
+              <div class="orbit orbit-one"></div><div class="orbit orbit-two"></div>
+              <div class="art-center"><span>✳</span></div>
+              <span class="art-note note-one">one big<br>classroom</span>
+              <span class="art-note note-two">100%<br>human</span>
+              <span class="art-dot art-dot-one"></span><span class="art-dot art-dot-two"></span>
+              <div class="art-sticker">MADE OF<br><b>US</b> ↗</div>
+            </div>
+          </div>
+
+          <div class="filter-row">
+            <div class="filter-intro"><span class="filter-icon">⌕</span><span>Make it your view</span></div>
+            <label class="select-wrap"><span class="sr-only">Filter by section</span><select id="sectionFilter"><option value="all">All sections</option></select><span class="select-arrow">⌄</span></label>
+            <button class="filter-chip" id="resetFilters" type="button">↺ <span>Reset</span></button>
+            <div class="filter-spacer"></div>
+            <span class="filter-count" id="filterCount">Showing all responses</span>
+          </div>
+
+          <div class="metric-grid">
+            <article class="metric-card metric-primary">
+              <div class="metric-top"><span>PEOPLE IN THE ROOM</span><span class="metric-symbol">↗</span></div>
+              <div class="metric-value" id="metricResponses">—</div>
+              <div class="metric-foot"><span class="metric-mark">✳</span><span>voices, one shared space</span><span class="metric-index">01</span></div>
+              <div class="metric-watermark">01</div>
+            </article>
+            <article class="metric-card">
+              <div class="metric-top"><span>AVERAGE SLEEP</span><span class="metric-symbol warm">☾</span></div>
+              <div class="metric-value"><span id="metricSleep">—</span><small>hrs</small></div>
+              <div class="metric-foot"><span class="metric-mark warm">✳</span><span>last night's report</span><span class="metric-index">02</span></div>
+              <div class="metric-watermark">02</div>
+            </article>
+            <article class="metric-card">
+              <div class="metric-top"><span>THE CROWD FAVORITE</span><span class="metric-symbol violet">⌁</span></div>
+              <div class="metric-value metric-word" id="metricFood">—</div>
+              <div class="metric-foot"><span class="metric-mark violet">✳</span><span id="metricFoodCount">most-picked comfort food</span><span class="metric-index">03</span></div>
+              <div class="metric-watermark">03</div>
+            </article>
+            <article class="metric-card">
+              <div class="metric-top"><span>CODE OF CHOICE</span><span class="metric-symbol blue">⌘</span></div>
+              <div class="metric-value metric-word" id="metricLanguage">—</div>
+              <div class="metric-foot"><span class="metric-mark blue">✳</span><span id="metricLanguageCount">the language leading the pack</span><span class="metric-index">04</span></div>
+              <div class="metric-watermark">04</div>
+            </article>
+          </div>
+
+          <div class="content-grid">
+            <article class="panel food-panel">
+              <div class="panel-heading">
+                <div><div class="panel-kicker">THE GREAT DEBATE <span>✳</span></div><h2>One plate. Forever.</h2><p>Biryani, dosa, or pizza — the room has spoken.</p></div>
+                <button class="panel-menu" aria-label="Food chart details" type="button">···</button>
+              </div>
+              <div class="food-chart" id="foodChart"></div>
+              <div class="panel-bottom"><span class="legend-dot"></span>share of answers <span class="chart-note">A deliciously difficult choice.</span></div>
+            </article>
+
+            <article class="panel playlist-panel">
+              <div class="playlist-topline"><span class="panel-kicker">CURRENTLY ON REPEAT</span><span class="sound-wave"><i></i><i></i><i></i><i></i><i></i></span></div>
+              <div class="playlist-title"><h2>Our class,<br><em>on shuffle.</em></h2><span class="vinyl"><span></span></span></div>
+              <div class="top-artist-label">MOST MENTIONED ARTISTS</div>
+              <div id="topArtists" class="artist-list"></div>
+              <button class="text-link" data-navigate="listening" type="button">Step into the listening room <span>↗</span></button>
+            </article>
+          </div>
+
+          <div class="content-grid lower-grid">
+            <article class="panel habits-panel">
+              <div class="panel-heading compact-heading"><div><div class="panel-kicker">A DAY IN THE LIFE</div><h2>Little daily rituals.</h2></div><span class="panel-aside">class averages</span></div>
+              <div class="habit-bars" id="habitBars"></div>
+            </article>
+            <article class="panel insight-panel">
+              <div class="insight-star">✳</div>
+              <div class="panel-kicker">A NOTE FROM THE ROOM</div>
+              <h2 id="insightTitle">Small data,<br>big personality.</h2>
+              <p id="insightCopy">Every answer adds another detail to the picture. Have a look around.</p>
+              <button class="text-link" data-navigate="classroom" type="button">See class signals <span>↗</span></button>
+            </article>
+          </div>
+        </section>
+
+        <section class="view" id="view-classroom">
+          <div class="subpage-heading"><div class="eyebrow"><span class="eyebrow-line"></span>THE CLASSROOM</div><h1>Class <em>signals.</em></h1><p>A few patterns from the people sharing this room.</p></div>
+          <div class="metric-grid secondary-metrics">
+            <article class="metric-card"><div class="metric-top"><span>PYTHON COMFORT</span><span class="metric-symbol blue">⌘</span></div><div class="metric-value"><span id="pythonComfort">—</span><small>/ 5</small></div><div class="metric-foot"><span class="metric-mark blue">✳</span><span>average self-rating</span></div></article>
+            <article class="metric-card"><div class="metric-top"><span>ALREADY USING AI</span><span class="metric-symbol violet">✳</span></div><div class="metric-value"><span id="aiUsage">—</span><small>%</small></div><div class="metric-foot"><span class="metric-mark violet">✳</span><span>yes or sometimes</span></div></article>
+            <article class="metric-card"><div class="metric-top"><span>GIT COMFORT</span><span class="metric-symbol warm">⌁</span></div><div class="metric-value"><span id="gitComfort">—</span><small>/ 5</small></div><div class="metric-foot"><span class="metric-mark warm">✳</span><span>average self-rating</span></div></article>
+            <article class="metric-card"><div class="metric-top"><span>SCREEN TIME</span><span class="metric-symbol">◷</span></div><div class="metric-value"><span id="screenTime">—</span><small>hrs</small></div><div class="metric-foot"><span class="metric-mark">✳</span><span>average per day</span></div></article>
+          </div>
+          <div class="content-grid signals-grid">
+            <article class="panel">
+              <div class="panel-heading"><div><div class="panel-kicker">THE TOOLBOX</div><h2>Languages we speak.</h2><p>Self-reported favorite programming languages.</p></div></div>
+              <div class="rank-chart" id="languageChart"></div>
+            </article>
+            <article class="panel">
+              <div class="panel-heading"><div><div class="panel-kicker">OFF THE CLOCK</div><h2>Match day mood.</h2><p>Favourite IPL teams around the room.</p></div></div>
+              <div class="rank-chart" id="teamChart"></div>
+            </article>
+          </div>
+        </section>
+
+        <section class="view" id="view-listening">
+          <div class="subpage-heading"><div class="eyebrow"><span class="eyebrow-line"></span>THE LISTENING ROOM</div><h1>Our class, <em>on shuffle.</em></h1><p>Artists, apps, and a lot of minutes spent with headphones on.</p></div>
+          <div class="listening-hero panel">
+            <div class="listening-copy"><div class="panel-kicker">THE GROUP PLAYLIST</div><h2>Different ears.<br><em>One good chorus.</em></h2><p>See what makes it onto repeat across the class.</p></div>
+            <div class="vinyl vinyl-large"><span></span></div>
+            <div class="listening-stat"><strong id="musicMinutes">—</strong><span>reported listening minutes<br>in the latest Wrapped</span></div>
+          </div>
+          <div class="content-grid listening-grid">
+            <article class="panel"><div class="panel-heading"><div><div class="panel-kicker">THE HEADLINERS</div><h2>Artists on repeat.</h2><p>Most-mentioned favourites.</p></div></div><div class="rank-chart" id="artistChart"></div></article>
+            <article class="panel"><div class="panel-heading"><div><div class="panel-kicker">WHERE WE LISTEN</div><h2>Streaming mix.</h2><p>Music services selected in the survey.</p></div></div><div class="rank-chart" id="platformChart"></div></article>
+          </div>
+        </section>
+
+        <section class="view" id="view-responses">
+          <div class="subpage-heading"><div class="eyebrow"><span class="eyebrow-line"></span>THE WHOLE PICTURE</div><h1>All <em>responses.</em></h1><p>Browse the raw answers. Search anything; filter by section.</p></div>
+          <div class="response-toolbar"><label class="search-box"><span>⌕</span><input id="responseSearch" type="search" placeholder="Search answers, artists, movies…" autocomplete="off"></label><span id="tableCount" class="table-count">— responses</span></div>
+          <div class="panel table-panel"><div class="table-wrap"><table><thead><tr><th>SECTION</th><th>SLEEP</th><th>COMFORT FOOD</th><th>LANGUAGE</th><th>AI TOOLS</th><th>FAVOURITE TEAM</th><th>ARTIST</th></tr></thead><tbody id="responseRows"></tbody></table></div><div id="emptyState" class="empty-state" hidden>No answers match that search. Try another word.</div></div>
+          <div class="table-foot"><span>Answers are shown as shared in the original survey.</span><button class="text-link" id="downloadButton" type="button">Download this CSV <span>↓</span></button></div>
+        </section>
+
+        <div class="load-notice" id="loadNotice" hidden>
+          <div class="notice-symbol">↗</div>
+          <div><strong>Bring the survey into the room</strong><p id="noticeCopy">Select the class survey CSV to start exploring.</p></div>
+          <button class="button-dark" id="noticeImport" type="button">Import CSV <span>↑</span></button>
+        </div>
+
+        <footer class="footer"><span><span class="footer-star">✳</span> MADE WITH CLASS CURIOSITY</span><span>THE CLASS OF 2026 <i>·</i> JUST FOR US</span></footer>
+      </div>
+      <input id="fileInput" type="file" accept=".csv,text/csv" hidden>
+    </main>
+  </div>
+</body>
+</html>
